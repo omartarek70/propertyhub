@@ -4,11 +4,10 @@ A working demo of a property management platform for landlords, property manager
 units and properties, lease contracts with renewals, rent collection with arrears tracking, maintenance
 requests, and owner statements.
 
-**Live demo:** https://propertyhub-web.vercel.app
-**API:** https://propertyhub-api.onrender.com/api/health
+**Live demo:** https://propertyhub-nine-puce.vercel.app
 
-> Free-tier hosting: the API sleeps after 15 minutes without traffic, so the first request after a break can
-> take up to a minute to wake up.
+> **Live demo note:** The Vercel demo uses a browser-side mock API with seeded demo data. The real ASP.NET Core backend is in this repository and runs locally; the hosted demo does not run that backend.
+
 
 ## Demo accounts
 
@@ -48,7 +47,6 @@ requests, and owner statements.
 | API | ASP.NET Core 8 Web API (C#), JWT bearer auth with role claims, PBKDF2 password hashing |
 | Data | Entity Framework Core 8; PostgreSQL in production, SQLite locally |
 | Frontend | Angular 20, standalone components, signals, route-level lazy loading, no UI framework |
-| Hosting | API on Render (Docker), PostgreSQL on Neon, frontend on Vercel |
 
 ## Data model
 

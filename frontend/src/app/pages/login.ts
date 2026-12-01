@@ -1,15 +1,17 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Scene3d } from '../scene3d';
 import { AuthService } from '../core/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, Scene3d],
   template: `
     <div class="auth">
       <section class="pitch">
+        <app-scene3d kind="estate" accent="#0f766e" [shift]="true" />
         <div class="pitch-inner">
           <div class="logo"><div class="mark">PH</div><span>PropertyHub</span></div>
           <h1>Rent, leases and maintenance<br />in one place.</h1>
@@ -58,8 +60,10 @@ import { AuthService } from '../core/auth.service';
   `,
   styles: [`
     .auth { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 100vh; }
-    .pitch { background: radial-gradient(1200px 600px at 20% 10%, #123c3a 0%, #0b1220 55%); color: #e6edf7; display: flex; align-items: center; padding: 48px; }
-    .pitch-inner { max-width: 460px; }
+    .pitch { background: radial-gradient(1200px 600px at 20% 10%, #123c3a 0%, #0b1220 55%); color: #e6edf7; display: flex; align-items: center; padding: 48px; position: relative; overflow: hidden; }
+    .pitch-inner { max-width: 460px; position: relative; z-index: 1; }
+    app-scene3d { opacity: .6; }
+    @media (max-width: 900px) { app-scene3d { opacity: .3; } }
     .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 34px; }
     .mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--brand-2), var(--brand)); display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 800; }
     h1 { font-size: 32px; line-height: 1.22; margin: 0 0 16px; letter-spacing: -.02em; }

@@ -39,15 +39,15 @@ input, select, textarea { font: inherit; }
   align-items: center; gap: 8px; transition: filter .15s ease, background .15s ease;
 }
 .btn:hover { filter: brightness(1.06); }
-.btn.ghost { background: #fff; color: var(--ink); border-color: var(--line); }
-.btn.ghost:hover { background: #f3f5f9; }
+.btn.ghost { background: var(--card); color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { background: var(--hover); }
 .btn.small { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-size: 12.5px; font-weight: 600; color: var(--slate); }
 .input {
-  border: 1px solid var(--line); background: #fff; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--card); border-radius: 10px;
   padding: 9px 11px; color: var(--ink); outline: none; width: 100%;
 }
 .input:focus { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(20, 184, 166, .14); }
@@ -62,7 +62,7 @@ input, select, textarea { font: inherit; }
 
 .badge {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px;
-  font-size: 12px; font-weight: 600; background: #eef1f6; color: var(--slate);
+  font-size: 12px; font-weight: 600; background: var(--chip); color: var(--slate);
 }
 .badge.green { background: var(--green-soft); color: var(--green); }
 .badge.amber { background: var(--amber-soft); color: var(--amber); }
@@ -73,17 +73,31 @@ table.grid { width: 100%; border-collapse: collapse; }
 table.grid th {
   text-align: left; font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase;
   color: var(--muted); font-weight: 700; padding: 10px 14px; border-bottom: 1px solid var(--line);
-  background: #fbfcfe; position: sticky; top: 0;
+  background: var(--head); position: sticky; top: 0;
 }
-table.grid td { padding: 12px 14px; border-bottom: 1px solid #f0f2f7; vertical-align: middle; }
-table.grid tr:hover td { background: #fbfcfe; }
+table.grid td { padding: 12px 14px; border-bottom: 1px solid var(--line2); vertical-align: middle; }
+table.grid tr:hover td { background: var(--head); }
 .table-wrap { overflow-x: auto; }
 
 .modal-backdrop {
   position: fixed; inset: 0; background: rgba(11, 18, 32, .45); display: flex;
   align-items: center; justify-content: center; padding: 20px; z-index: 50;
 }
-.modal { background: #fff; border-radius: 16px; width: min(520px, 100%); box-shadow: 0 24px 60px rgba(11,18,32,.25); }
+.modal { background: var(--card); border-radius: 16px; width: min(520px, 100%); box-shadow: 0 24px 60px rgba(11,18,32,.25); }
 .modal header { padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
 .modal .body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
 .modal footer { padding: 16px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 10px; }
+
+/* theme: light / dark, 3D scene, hidden scrollbar */
+* { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
+:root { --head: #fbfcfe; --line2: #f0f2f7; --chip: #eef1f6; --hover: #f3f5f9; color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; --ink: #ebeef5; --slate: #b4bccd; --muted: #8892a6; --line: #2a3040; --line2: #232938; --chip: #2a3040; --hover: #202636; --head: #1b2130; --card: #161b26;
+  --bg: color-mix(in srgb, var(--brand) 5%, #0b0e14); --brand-soft: color-mix(in srgb, var(--brand) 22%, #0b0e14);
+  --green: #4ade80; --green-soft: rgba(74,222,128,.14); --amber: #fbbf24; --amber-soft: rgba(251,191,36,.14); --red: #f87171; --red-soft: rgba(248,113,113,.15); }
+html[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] .input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { color: var(--ink); }
+.theme-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 80; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.theme-toggle:hover { border-color: var(--brand-2); color: var(--brand); }
+.scene3d { position: absolute; inset: 0; z-index: 0; pointer-events: none; display: block; }
+.scene3d canvas { display: block; width: 100%; height: 100%; }

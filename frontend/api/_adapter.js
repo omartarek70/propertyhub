@@ -1,5 +1,4 @@
-// Vercel serverless entry point for the PropertyHub demo API.
-// Same origin as the Angular app, so no CORS and no external API host.
+// Shared Vercel function adapter: every route file re-exports this.
 const { handle } = require('./_core.js');
 
 module.exports = async (req, res) => {
